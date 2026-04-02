@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('feedback.static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Feedback Dashboard</h1>
+            <p>Overview of all customer reviews</p>
+            <div class="header-actions">
+                <a href="{{ url_for('feedback.submit') }}" class="btn btn-primary">Add New Feedback</a>
+            </div>
+        </header>
+        
+        <main>
+            {% if feedbacks %}
+            <div class="dashboard-grid">
+                {% for feedback in feedbacks %}
+                <div class="feedback-card">
+                    <div class="card-header">
+                        <div class="customer-name">{{ feedback.name }}</div>
+                        <div class="sentiment-indicator sentiment-{{ feedback.sentiment }}">
+                            {% if feedback.sentiment == 'positive' %}
+                                Positive
+                            {% elif feedback.sentiment == 'negative' %}
+                                Negative
+                            {% else %}
+                                Neutral
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="rating-display">
+                        <span class="rating-stars">
+                            {% for i in range(feedback.rating) %}★{% endfor %}{% for i in range(5 - feedback.rating) %}☆{% endfor %}
+                        </span>
+                        <span class="rating-number">{{ feedback.rating }}/5</span>
+                    </div>
+                    <div class="comments">
+                        {{ feedback.comments }}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <h2>No feedback yet</h2>
+                <p>Submit some feedback to see it displayed here.</p>
+                <a href="{{ url_for('feedback.submit') }}" class="btn btn-primary" style="margin-top: 1rem;">Submit Feedback</a>
+            </div>
+            {% endif %}
+        </main>
+    </div>
+</body>
+</html>

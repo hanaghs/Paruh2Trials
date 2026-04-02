@@ -1,0 +1,24 @@
+ * Serving Flask app 'app'
+ * Debug mode: on
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+[33mPress CTRL+C to quit[0m
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 146-022-442
+127.0.0.1 - - [02/Apr/2026 14:00:03] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [02/Apr/2026 14:00:03] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+ * Detected change in '/Users/ghS/CodeBuddy/20260402135447/feedback/routes.py', reloading
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 146-022-442
+127.0.0.1 - - [02/Apr/2026 14:02:57] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [02/Apr/2026 14:02:57] "GET /feedback_static/css/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [02/Apr/2026 14:03:08] "[32mPOST /submit HTTP/1.1[0m" 302 -
+127.0.0.1 - - [02/Apr/2026 14:03:15] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [02/Apr/2026 14:03:24] "GET /feedback_static/css/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [02/Apr/2026 14:17:10] "GET /submit HTTP/1.1" 200 -
+127.0.0.1 - - [02/Apr/2026 14:17:10] "[36mGET /feedback_static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [02/Apr/2026 14:17:17] "[32mPOST /submit HTTP/1.1[0m" 302 -
+127.0.0.1 - - [02/Apr/2026 14:17:17] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [02/Apr/2026 14:17:17] "[36mGET /feedback_static/css/style.css HTTP/1.1[0m" 304 -
